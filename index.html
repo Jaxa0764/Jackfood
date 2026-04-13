@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zim-Zim Pro - Web POS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .product-card {
+      transition: all 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+    .table-card {
+      transition: all 0.3s ease;
+    }
+    .table-card:hover {
+      transform: scale(1.05);
+    }
+    .active-tab {
+      background-color: #dc2626;
+      color: white;
+    }
+    .delivery-badge {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+  </style>
+</head>
+<body class="bg-gray-950 text-white">
+  <div class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <div class="w-72 bg-zinc-900 border-r border-zinc-800 flex flex-col">
+      <div class="p-6 border-b border-zinc-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center text-2xl font-bold">Z</div>
+          <div>
+            <h1 class="text-3xl font-bold tracking-tight">Zim-Zim</h1>
+            <p class="text-xs text-zinc-500 -mt-1">PRO KASSA</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 flex flex-col gap-2">
+        <button onclick="switchTab(0)" id="tab0" class="active-tab flex items-center gap-4 px-5 py-4 rounded-2xl text-lg font-medium">
+          <i class="fas fa-chair w-6"></i>
+          <span>Zallar va Stollar</span>
+        </button>
+        <button onclick="switchTab(1)" id="tab1" class="flex items-center gap-4 px-5 py-4 rounded-2xl text-lg font-medium hover:bg-zinc-800">
+          <i class="fas fa-utensils w-6"></i>
+          <span>Menu</span>
+        </button>
+        <button onclick="switchTab(2)" id="tab2" class="flex items-center gap-4 px-5 py-4 rounded-2xl text-lg font-medium hover:bg-zinc-800">
+          <i class="fas fa-receipt w-6"></i>
+          <span>Joriy Buyurtmalar</span>
+        </button>
+        <button onclick="switchTab(4)" id="tab4" class="flex items-center gap-4 px-5 py-4 rounded-2xl text-lg font-medium hover:bg-zinc-800 relative">
+          <i class="fas fa-motorcycle w-6"></i>
+          <span>Yetkazib Berish</span>
+          <span class="delivery-badge absolute -top-1 -right-1 bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">Yangi</span>
+        </button>
+        <button onclick="switchTab(3)" id="tab3" class="flex items-center gap-4 px-5 py-4 rounded-2xl text-lg font-medium hover:bg-zinc-800">
+          <i class="fas fa-chart-pie w-6"></i>
+          <span>Hisobotlar</span>
+        </button>
+      </div>
+      <div class="mt-auto p-6 border-t border-zinc-800">
+        <div class="bg-zinc-800 rounded-3xl p-4 text-sm">
+          <div class="flex justify-between">
+            <span class="text-zinc-400">Jami bugun:</span>
+            <span class="font-bold text-emerald-400">4 820 000 so‘m</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+      <!-- Top Bar -->
+      <div class="bg-zinc-900 border-b border-zinc-800 px-8 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <h2 id="page-title" class="text-2xl font-semibold">Zallar</h2>
+        </div>
+       
+        <div class="flex items-center gap-6">
+          <div class="bg-zinc-800 px-5 py-2 rounded-2xl flex items-center gap-2">
+            <i class="fas fa-user"></i>
+            <span>Admin</span>
+          </div>
+          <button onclick="alert('Yangi buyurtma yaratildi!')"
+                  class="bg-red-600 hover:bg-red-700 px-8 py-3 rounded-2xl font-medium flex items-center gap-2">
+            <i class="fas fa-plus"></i>
+            Yangi buyurtma
+          </button>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="flex-1 p-8 overflow-auto" id="content">
+
+        <!-- Zallar bo'limi -->
+        <div id="section-tables">
+          <h3 class="text-xl font-medium mb-6 text-zinc-400">1-Zal</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Stol kartalari o'zgarmadi -->
+            <div onclick="selectTable(1)" class="table-card bg-zinc-800 hover:bg-emerald-900/30 border border-emerald-500/30 rounded-3xl p-8 text-center cursor-pointer">
+              <div class="text-6xl mb-4">1</div>
+              <div class="text-emerald-400 font-medium">Bo‘sh</div>
+            </div>
+            <div onclick="selectTable(2)" class="table-card bg-zinc-800 hover:bg-amber-900/30 border border-amber-500/30 rounded-3xl p-8 text-center cursor-pointer">
+              <div class="text-6xl mb-4">2</div>
+              <div class="text-amber-400 font-medium">Band (2 ta odam)</div>
+            </div>
+            <div onclick="selectTable(3)" class="table-card bg-zinc-800 hover:bg-emerald-900/30 border border-emerald-500/30 rounded-3xl p-8 text-center cursor-pointer">
+              <div class="text-6xl mb-4">3</div>
+              <div class="text-emerald-400 font-medium">Bo‘sh</div>
+            </div>
+            <div onclick="selectTable(4)" class="table-card bg-zinc-800 hover:bg-emerald-900/30 border border-emerald-500/30 rounded-3xl p-8 text-center cursor-pointer">
+              <div class="text-6xl mb-4">4</div>
+              <div class="text-emerald-400 font-medium">Bo‘sh</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu bo'limi (Yangilangan) -->
+        <div id="section-menu" class="hidden">
+          <div class="flex gap-4 mb-8 border-b border-zinc-800 pb-4 overflow-x-auto">
+            <button onclick="filterCategory(this)" class="category-btn active px-6 py-2 rounded-2xl bg-red-600 whitespace-nowrap">Barchasi</button>
+            <button onclick="filterCategory(this)" class="category-btn px-6 py-2 rounded-2xl hover:bg-zinc-800 whitespace-nowrap">Ichimliklar</button>
+            <button onclick="filterCategory(this)" class="category-btn px-6 py-2 rounded-2xl hover:bg-zinc-800 whitespace-nowrap">Fast Food</button>
+            <button onclick="filterCategory(this)" class="category-btn px-6 py-2 rounded-2xl hover:bg-zinc-800 whitespace-nowrap">Burgerlar</button>
+            <button onclick="filterCategory(this)" class="category-btn px-6 py-2 rounded-2xl hover:bg-zinc-800 whitespace-nowrap">Issiq taomlar</button>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="products">
+            <!-- JavaScript orqali to'ldiriladi -->
+          </div>
+        </div>
+
+        <!-- Yetkazib Berish bo'limi -->
+        <div id="section-delivery" class="hidden">
+          <div class="max-w-2xl mx-auto bg-zinc-900 rounded-3xl p-8">
+            <h3 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+              <i class="fas fa-motorcycle text-red-500"></i>
+              Yetkazib Berish Buyurtmasi
+            </h3>
+            <div class="space-y-6">
+              <div>
+                <label class="block text-sm text-zinc-400 mb-2">Mijoz ismi</label>
+                <input id="customer-name" type="text" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-red-600" placeholder="Masalan: Begzod">
+              </div>
+              <div>
+                <label class="block text-sm text-zinc-400 mb-2">Telefon raqami</label>
+                <input id="customer-phone" type="tel" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-red-600" placeholder="+998 90 123 45 67">
+              </div>
+              <div>
+                <label class="block text-sm text-zinc-400 mb-2">Manzil</label>
+                <textarea id="customer-address" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 h-24 focus:outline-none focus:border-red-600" placeholder="Toshkent sh., Yunusobod tumani..."></textarea>
+              </div>
+              <button onclick="createDeliveryOrder()" 
+                      class="w-full bg-red-600 hover:bg-red-700 py-5 rounded-3xl text-xl font-semibold">
+                Buyurtma yaratish va menyuga o'tish
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Savat (o'ng tarafda) -->
+        <div id="cart-sidebar" class="hidden fixed top-0 right-0 h-full w-96 bg-zinc-900 border-l border-zinc-700 shadow-2xl p-6 overflow-auto">
+          <div class="flex justify-between items-center mb-8">
+            <h3 class="text-2xl font-semibold" id="cart-title">Buyurtma #12</h3>
+            <button onclick="closeCart()" class="text-3xl text-zinc-500 hover:text-white">×</button>
+          </div>
+         
+          <div id="cart-items" class="space-y-6"></div>
+          <div class="mt-12 border-t border-zinc-700 pt-8">
+            <div class="flex justify-between text-lg mb-2">
+              <span class="text-zinc-400">Jami:</span>
+              <span id="total-price" class="font-bold text-2xl">0 so‘m</span>
+            </div>
+            <button onclick="payNow()" class="w-full bg-emerald-600 hover:bg-emerald-700 py-5 rounded-3xl text-xl font-semibold mt-6">
+              To‘lash
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Yangilangan mahsulotlar ro'yxati
+    const products = [
+      // Ichimliklar
+      { id:1, name:"Kapuchino", price:28000, img:"https://picsum.photos/id/1015/300/300", category:"Ichimliklar" },
+      { id:2, name:"Choy (stakan)", price:12000, img:"https://picsum.photos/id/201/300/300", category:"Ichimliklar" },
+      { id:3, name:"Amerikano", price:25000, img:"https://picsum.photos/id/292/300/300", category:"Ichimliklar" },
+      { id:6, name:"Choy cho‘ynak", price:35000, img:"https://picsum.photos/id/870/300/300", category:"Ichimliklar" },
+      { id:7, name:"Latte", price:32000, img:"https://picsum.photos/id/106/300/300", category:"Ichimliklar" },
+
+      // Fast Food
+      { id:4, name:"Hot Dog Classic", price:22000, img:"https://picsum.photos/id/312/300/300", category:"Fast Food" },
+      { id:8, name:"Fri (katta)", price:18000, img:"https://picsum.photos/id/431/300/300", category:"Fast Food" },
+      { id:9, name:"Nuggets (10 dona)", price:35000, img:"https://picsum.photos/id/870/300/300", category:"Fast Food" },
+
+      // Burgerlar (Yangi 6 ta)
+      { id:10, name:"Classic Burger", price:45000, img:"https://picsum.photos/id/431/300/300", category:"Burgerlar" },
+      { id:11, name:"Cheeseburger", price:52000, img:"https://picsum.photos/id/201/300/300", category:"Burgerlar" },
+      { id:12, name:"Double Beef Burger", price:78000, img:"https://picsum.photos/id/312/300/300", category:"Burgerlar" },
+      { id:13, name:"Chicken Burger", price:48000, img:"https://picsum.photos/id/106/300/300", category:"Burgerlar" },
+      { id:14, name:"Spicy Burger", price:55000, img:"https://picsum.photos/id/1015/300/300", category:"Burgerlar" },
+      { id:15, name:"BBQ Burger", price:65000, img:"https://picsum.photos/id/292/300/300", category:"Burgerlar" },
+    ];
+
+    let cart = [];
+    let currentOrderType = "zal"; // "zal" yoki "delivery"
+
+    function renderProducts(filteredProducts = products) {
+      const container = document.getElementById('products');
+      container.innerHTML = '';
+     
+      filteredProducts.forEach(product => {
+        const div = document.createElement('div');
+        div.className = "product-card bg-zinc-800 rounded-3xl overflow-hidden cursor-pointer";
+        div.innerHTML = `
+          <img src="${product.img}" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h4 class="font-medium text-lg">${product.name}</h4>
+            <p class="text-emerald-400 font-bold mt-2">${product.price.toLocaleString()} so‘m</p>
+            <button onclick="addToCart(${product.id}); event.stopImmediatePropagation()"
+                    class="mt-4 w-full bg-red-600 hover:bg-red-700 py-3 rounded-2xl text-sm font-medium">
+              Qo‘shish
+            </button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      if (product) {
+        cart.push({...product});
+        updateCart();
+        showCart();
+      }
+    }
+
+    function updateCart() {
+      const container = document.getElementById('cart-items');
+      container.innerHTML = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        const div = document.createElement('div');
+        div.className = "flex gap-4 bg-zinc-800 p-4 rounded-2xl";
+        div.innerHTML = `
+          <img src="${item.img}" class="w-16 h-16 object-cover rounded-xl">
+          <div class="flex-1">
+            <div class="font-medium">${item.name}</div>
+            <div class="text-emerald-400">${item.price.toLocaleString()} so‘m</div>
+          </div>
+          <button onclick="removeFromCart(${index})" class="text-red-500 text-xl">×</button>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById('total-price').textContent = total.toLocaleString() + " so‘m";
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function showCart() {
+      document.getElementById('cart-sidebar').classList.remove('hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-sidebar').classList.add('hidden');
+    }
+
+    function payNow() {
+      if(cart.length === 0) return alert("Savat bo‘sh!");
+      alert("✅ To‘lov muvaffaqiyatli amalga oshirildi!\nJami: " + document.getElementById('total-price').textContent);
+      cart = [];
+      updateCart();
+      closeCart();
+    }
+
+    function switchTab(n) {
+      document.querySelectorAll('#content > div').forEach(div => div.classList.add('hidden'));
+     
+      if(n === 0) document.getElementById('section-tables').classList.remove('hidden');
+      if(n === 1) {
+        document.getElementById('section-menu').classList.remove('hidden');
+        renderProducts();
+      }
+      if(n === 4) {
+        document.getElementById('section-delivery').classList.remove('hidden');
+      }
+
+      document.querySelectorAll('button[id^="tab"]').forEach(btn => btn.classList.remove('active-tab'));
+      document.getElementById('tab'+n).classList.add('active-tab');
+
+      const titles = ["Zallar", "Menu", "Buyurtmalar", "Hisobotlar", "Yetkazib Berish"];
+      document.getElementById('page-title').textContent = titles[n] || "Zim-Zim";
+    }
+
+    function filterCategory(btn) {
+      document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active', 'bg-red-600'));
+      btn.classList.add('active', 'bg-red-600');
+
+      if(btn.textContent === "Barchasi") {
+        renderProducts();
+      } else {
+        const filtered = products.filter(p => p.category === btn.textContent);
+        renderProducts(filtered);
+      }
+    }
+
+    function selectTable(num) {
+      alert(num + "-stol tanlandi!\nEndi menyuga o'ting va buyurtma bering.");
+      switchTab(1);
+    }
+
+    function createDeliveryOrder() {
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const address = document.getElementById('customer-address').value.trim();
+
+      if (!name || !phone || !address) {
+        alert("Iltimos, mijoz ma'lumotlarini to'liq kiriting!");
+        return;
+      }
+
+      currentOrderType = "delivery";
+      alert(`✅ Yetkazib berish buyurtmasi yaratildi!\nMijoz: ${name}\nTelefon: ${phone}\nManzil: ${address}\n\nEndi menyudan mahsulotlar qo'shing.`);
+      switchTab(1); // menyuga o'tkazadi
+    }
+
+    // Dastur boshlanishi
+    window.onload = () => {
+      switchTab(0);
+    };
+  </script>
+</body>
+</html>
